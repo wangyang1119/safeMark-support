@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeMark — Privacy Policy & Technical Support</title>
+  <title>SafeMark — Privacy Policy &amp; Technical Support</title>
   <meta name="description" content="Official Privacy Policy and Technical Support for SafeMark: ID Watermark & Blur iOS application." />
   <style>
     :root {
       --bg-primary: #060b16;
       --bg-secondary: #0b1326;
-      --card-bg: rgba(16, 26, 48, 0.78);
-      --card-border: rgba(86, 152, 255, 0.22);
+      --card-bg: rgba(16, 26, 48, 0.80);
+      --card-border: rgba(86, 152, 255, 0.24);
       --accent-blue: #2673fa;
       --accent-cyan: #2ec4ee;
       --accent-green: #1cb870;
       --text-primary: #f4f7ff;
-      --text-secondary: #a8b9d8;
-      --text-muted: #7689ab;
+      --text-secondary: #aec0df;
+      --text-muted: #7c90b3;
       --pill-bg: rgba(38, 115, 250, 0.14);
       --shadow-glow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
@@ -34,9 +34,9 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 18% 8%, rgba(38, 115, 250, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 84% 16%, rgba(46, 196, 238, 0.16) 0%, transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(28, 184, 112, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 18% 6%, rgba(38, 115, 250, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 84% 14%, rgba(46, 196, 238, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(28, 184, 112, 0.10) 0%, transparent 48%),
         linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
       color: var(--text-primary);
       line-height: 1.65;
@@ -45,28 +45,29 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 24px 20px 76px;
     }
 
-    /* Top Bar */
+    /* Sticky Top Navigation */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 14px 20px;
-      background: rgba(12, 20, 38, 0.82);
+      padding: 13px 18px;
+      background: rgba(11, 19, 36, 0.88);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      margin-bottom: 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 26px;
       position: sticky;
       top: 14px;
       z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
@@ -104,7 +105,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -113,19 +114,20 @@
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 10px;
       transition: all 0.2s ease;
     }
 
-    .nav-link:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(38, 115, 250, 0.20);
     }
 
     .lang-switcher {
       display: inline-flex;
-      background: rgba(6, 11, 22, 0.75);
+      background: rgba(6, 11, 22, 0.82);
       border: 1px solid var(--card-border);
       border-radius: 11px;
       padding: 3px;
@@ -138,10 +140,11 @@
       color: var(--text-secondary);
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
+      font-family: inherit;
     }
 
     .lang-btn:hover {
@@ -151,7 +154,12 @@
     .lang-btn.active {
       background: linear-gradient(135deg, var(--accent-blue), #1b5ed6);
       color: #ffffff;
-      box-shadow: 0 2px 10px rgba(38, 115, 250, 0.4);
+      box-shadow: 0 2px 10px rgba(38, 115, 250, 0.42);
+    }
+
+    /* Fix anchor scroll offset so sticky topbar never overlaps section headings */
+    section[id] {
+      scroll-margin-top: 104px;
     }
 
     /* Hero */
@@ -163,8 +171,6 @@
       border-radius: 24px;
       box-shadow: var(--shadow-glow);
       margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-badge {
@@ -185,14 +191,14 @@
       font-size: clamp(1.75rem, 4vw, 2.35rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       background: linear-gradient(135deg, #ffffff 30%, #9ec8ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto 20px;
       color: var(--text-secondary);
       font-size: 0.98rem;
@@ -215,13 +221,13 @@
       font-weight: 600;
     }
 
-    /* Sections */
+    /* Section Cards */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 28px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow-glow);
     }
 
@@ -254,38 +260,69 @@
       letter-spacing: -0.01em;
     }
 
+    .sub-heading {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #e4eeff;
+      margin: 22px 0 12px;
+    }
+
     .meta-date {
       font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .policy-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 15px;
       margin-top: 14px;
     }
 
     .policy-item {
-      background: rgba(8, 14, 28, 0.65);
+      background: rgba(8, 14, 28, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 16px;
       padding: 18px;
     }
 
     .policy-item h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      color: #e4eeff;
+      color: #e6f0ff;
       margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .policy-item p {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* Quick Start Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .step-card {
+      background: linear-gradient(145deg, rgba(38, 115, 250, 0.12), rgba(8, 14, 28, 0.72));
+      border: 1px solid rgba(86, 152, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .step-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #cfe4ff;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.87rem;
       color: var(--text-secondary);
     }
 
@@ -293,24 +330,24 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     details.faq-item {
-      background: rgba(8, 14, 28, 0.65);
+      background: rgba(8, 14, 28, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 15px 18px;
       transition: border-color 0.2s ease;
     }
 
     details.faq-item[open] {
-      border-color: rgba(46, 196, 238, 0.42);
+      border-color: rgba(46, 196, 238, 0.45);
     }
 
     details.faq-item summary {
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -330,6 +367,7 @@
       color: var(--accent-cyan);
       font-weight: 700;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     details.faq-item[open] summary::after {
@@ -340,7 +378,7 @@
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.91rem;
+      font-size: 0.90rem;
       color: var(--text-secondary);
     }
 
@@ -355,7 +393,11 @@
       border: 1px solid rgba(86, 152, 255, 0.34);
       border-radius: 18px;
       padding: 20px 22px;
-      margin-top: 14px;
+      margin-top: 22px;
+    }
+
+    .contact-info {
+      flex: 1 1 320px;
     }
 
     .contact-info h3 {
@@ -385,6 +427,7 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
+      font-family: inherit;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
@@ -395,9 +438,9 @@
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       color: var(--text-primary);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .btn-primary:hover, .btn-secondary:hover {
@@ -412,9 +455,14 @@
       margin-top: 32px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .topbar {
-        position: static;
+        position: sticky;
+        top: 8px;
+        padding: 12px 14px;
+      }
+      section[id] {
+        scroll-margin-top: 136px;
       }
       .card {
         padding: 20px;
@@ -424,9 +472,9 @@
 </head>
 <body>
   <div class="container">
-    <!-- Navigation & Language Switcher -->
-    <header class="topbar">
-      <a href="#" class="brand">
+    <!-- Top Navigation & Language Switcher -->
+    <header class="topbar" id="topbar">
+      <a href="#top" class="brand">
         <div class="brand-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -440,22 +488,22 @@
       </a>
 
       <div class="nav-actions">
-        <a href="#privacy" class="nav-link" data-i18n="nav_privacy">Privacy Policy</a>
-        <a href="#support" class="nav-link" data-i18n="nav_support">Support</a>
+        <a href="#privacy" class="nav-link" data-nav="privacy" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="#support" class="nav-link" data-nav="support" data-i18n="nav_support">Technical Support</a>
         <div class="lang-switcher" role="group" aria-label="Language Selector">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh-Hant">繁中</button>
-          <button class="lang-btn" data-lang="ja">日本語</button>
-          <button class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh-Hant">繁中</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
         </div>
       </div>
     </header>
 
     <!-- Hero -->
-    <section class="hero">
-      <div class="hero-badge" data-i18n="hero_badge">● 100% On-Device Processing · Zero Server Uploads</div>
+    <section class="hero" id="top">
+      <div class="hero-badge" data-i18n="hero_badge">● 100% On-Device Processing · Zero Cloud Uploads</div>
       <h1 data-i18n="hero_title">Privacy Policy &amp; Technical Support</h1>
-      <p data-i18n="hero_desc">SafeMark is engineered with a strict local-first architecture. Your ID cards, contracts, and sensitive documents never leave your iPhone.</p>
+      <p data-i18n="hero_desc">SafeMark is built on a strict local-first architecture. Your ID cards, passports, contracts, and sensitive documents are processed entirely on your iPhone and never leave your device.</p>
       <div class="pill-row">
         <span class="pill" data-i18n="pill_1">✓ Full-Screen Watermark</span>
         <span class="pill" data-i18n="pill_2">✓ On-Device AI Redaction</span>
@@ -470,65 +518,100 @@
         <div class="section-icon" aria-hidden="true">🛡️</div>
         <h2 data-i18n="privacy_heading">Privacy Policy</h2>
       </div>
-      <p class="meta-date" data-i18n="effective_date">Effective Date: December 5, 2026 · Developer: Wang Yang</p>
+      <p class="meta-date" data-i18n="effective_date">Effective Date: December 5, 2026 · Last Updated: December 5, 2026 · Developer: Wang Yang</p>
       <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 14px;" data-i18n="privacy_intro">
-        Your privacy is the core foundation of SafeMark: ID Watermark &amp; Blur. We do not collect, store, transmit, or sell any personal data, photos, or documents you process with the app.
+        Protecting your privacy is the core purpose of SafeMark: ID Watermark &amp; Blur. We do not collect, store, transmit, track, or sell any personal data, photos, PDFs, or documents you process with the app.
       </p>
 
       <div class="policy-grid">
         <div class="policy-item">
-          <h3 data-i18n="p1_title">1. Zero Cloud Upload</h3>
-          <p data-i18n="p1_desc">All watermarking, mosaic/blur redaction, PDF generation, and image compression run 100% locally on your iOS device using Apple CoreImage and ImageIO frameworks.</p>
+          <h3 data-i18n="p1_title">1. Zero Data Collection &amp; Zero Cloud Upload</h3>
+          <p data-i18n="p1_desc">SafeMark operates completely offline. All watermarking, mosaic/blur redaction, EXIF stripping, and PDF generation run 100% locally on your iPhone using Apple's CoreImage, ImageIO, and PDFKit frameworks. We have no backend servers and never receive your files.</p>
         </div>
         <div class="policy-item">
-          <h3 data-i18n="p2_title">2. Offline On-Device AI</h3>
-          <p data-i18n="p2_desc">Automatic text and face detection for one-tap redaction uses Apple's local Vision framework. No image pixels or recognized text are ever sent to external servers.</p>
+          <h3 data-i18n="p2_title">2. Offline On-Device AI Recognition</h3>
+          <p data-i18n="p2_desc">One-tap auto-detection of text and faces uses Apple's local Vision framework directly on your device's Neural Engine. Neither image pixels nor recognized text are ever transmitted externally.</p>
         </div>
         <div class="policy-item">
-          <h3 data-i18n="p3_title">3. Photo Library &amp; Files</h3>
-          <p data-i18n="p3_desc">Photo Library and Files permissions are used solely to import items you explicitly select and save your protected output back to your device when requested.</p>
+          <h3 data-i18n="p3_title">3. Photo Library &amp; Files Permissions</h3>
+          <p data-i18n="p3_desc">Access to your Photo Library and Files app is strictly limited to importing the specific images or PDFs you choose and saving your protected output back to your device when you tap Save or Share.</p>
         </div>
         <div class="policy-item">
-          <h3 data-i18n="p4_title">4. EXIF &amp; GPS Removal</h3>
-          <p data-i18n="p4_desc">When EXIF stripping is enabled, SafeMark removes hidden GPS coordinates, camera serial details, and timestamps during export. Temporary cache files are automatically purged.</p>
+          <h3 data-i18n="p4_title">4. EXIF / GPS Removal &amp; Temporary Cache</h3>
+          <p data-i18n="p4_desc">When EXIF stripping is enabled, SafeMark removes hidden GPS coordinates, timestamps, and camera metadata during export. Temporary export files are stored only in the app's sandbox cache and are automatically purged when you close the export screen.</p>
         </div>
         <div class="policy-item">
-          <h3 data-i18n="p5_title">5. No Analytics or Tracking</h3>
-          <p data-i18n="p5_desc">SafeMark contains zero third-party advertising SDKs, behavioral trackers, or user profiling analytics.</p>
+          <h3 data-i18n="p5_title">5. No Third-Party SDKs or Analytics</h3>
+          <p data-i18n="p5_desc">SafeMark contains zero third-party advertising SDKs, crash-reporting trackers, behavioral analytics, or cross-app tracking identifiers (IDFA).</p>
         </div>
         <div class="policy-item">
-          <h3 data-i18n="p6_title">6. In-App Purchases</h3>
-          <p data-i18n="p6_desc">Pro Lifetime purchases are processed securely by Apple App Store via StoreKit. We never receive or store your payment card or Apple ID billing credentials.</p>
+          <h3 data-i18n="p6_title">6. In-App Purchases &amp; Billing</h3>
+          <p data-i18n="p6_desc">SafeMark Pro Lifetime is a one-time non-consumable purchase processed securely by Apple via StoreKit. We never access, collect, or store your Apple ID, payment method, or billing address.</p>
+        </div>
+        <div class="policy-item">
+          <h3 data-i18n="p7_title">7. Children's Privacy</h3>
+          <p data-i18n="p7_desc">Because SafeMark does not collect any personal information from any user, we do not knowingly or unknowingly collect data from children under 13 (or the applicable age of digital consent in your region).</p>
+        </div>
+        <div class="policy-item">
+          <h3 data-i18n="p8_title">8. Policy Updates &amp; Contact</h3>
+          <p data-i18n="p8_desc">If we ever update this Privacy Policy, the revised version and effective date will be posted on this page. For any privacy inquiries, please contact the developer at startfrom2026@163.com.</p>
         </div>
       </div>
     </section>
 
-    <!-- Technical Support & FAQ Section -->
+    <!-- Technical Support & User Guide Section -->
     <section id="support" class="card">
       <div class="section-header">
         <div class="section-icon" aria-hidden="true">💬</div>
-        <h2 data-i18n="support_heading">Technical Support &amp; FAQ</h2>
+        <h2 data-i18n="support_heading">Technical Support &amp; User Guide</h2>
       </div>
 
+      <h3 class="sub-heading" style="margin-top: 4px;" data-i18n="guide_title">Quick Start Guide</h3>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h4 data-i18n="step1_title">1. Import Photos or PDFs</h4>
+          <p data-i18n="step1_desc">Tap Photos or Files on the home screen to select up to 20 images or PDF pages (1 file at a time in Free mode, up to 20 in Pro).</p>
+        </div>
+        <div class="step-card">
+          <h4 data-i18n="step2_title">2. Watermark &amp; AI Redact</h4>
+          <p data-i18n="step2_desc">Apply a full-screen diagonal anti-theft watermark preset, then switch to Redact to tap AI-detected text/faces or draw custom mosaic/blur boxes.</p>
+        </div>
+        <div class="step-card">
+          <h4 data-i18n="step3_title">3. Strip EXIF &amp; Export</h4>
+          <p data-i18n="step3_desc">Tap Export, enable EXIF &amp; GPS removal, and save clean JPG/PNG images to Photos or share a single merged multi-page PDF.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading" data-i18n="faq_heading">Frequently Asked Questions</h3>
       <div class="faq-list">
         <details class="faq-item" open>
           <summary data-i18n="faq1_q">How do I restore my SafeMark Pro Lifetime purchase on a new iPhone?</summary>
-          <p data-i18n="faq1_a">Open SafeMark, tap the Pro crown banner on the home screen (or select a Pro feature), and tap "Restore Purchases" at the bottom. Make sure you are signed into the same Apple ID used for the original purchase.</p>
+          <p data-i18n="faq1_a">Open SafeMark, tap the Pro crown banner at the top of the home screen (or tap any Pro feature), and tap 'Restore Purchases' at the bottom of the screen. Ensure you are signed into the same Apple ID used for the original purchase.</p>
         </details>
 
         <details class="faq-item">
           <summary data-i18n="faq2_q">Does SafeMark work completely offline without internet access?</summary>
-          <p data-i18n="faq2_a">Yes. Every feature—including diagonal watermarking, AI text/face auto-detection, mosaic blurring, EXIF metadata removal, and multi-page PDF export—works 100% offline, even in Airplane Mode.</p>
+          <p data-i18n="faq2_a">Yes. Every core feature—full-screen diagonal watermarking, AI text and face auto-detection, mosaic/blur redaction, EXIF/GPS metadata removal, and multi-page PDF export—runs 100% offline, even in Airplane Mode.</p>
         </details>
 
         <details class="faq-item">
-          <summary data-i18n="faq3_q">How do I protect multiple ID pages and export them as one PDF?</summary>
-          <p data-i18n="faq3_a">Select up to 20 photos or PDF pages from Photos or Files, customize your watermark and redactions on each page, tap "Export" in the top-right corner, and choose "PDF" to generate a single merged document.</p>
+          <summary data-i18n="faq3_q">How do I protect front/back IDs and export them as one PDF?</summary>
+          <p data-i18n="faq3_a">Select multiple photos or PDF pages from Photos or Files, customize watermarks and redactions on each page by swiping left/right, tap 'Export' in the top-right corner, and switch the format button to 'PDF' to preview and share a single merged PDF.</p>
         </details>
 
         <details class="faq-item">
           <summary data-i18n="faq4_q">Why can't SafeMark see all of my photos when importing?</summary>
-          <p data-i18n="faq4_a">If you granted "Limited Access" to your Photo Library, go to iOS Settings → Apps → SafeMark → Photos and select "Full Access" (or tap "Select More Photos") to grant access to additional images.</p>
+          <p data-i18n="faq4_a">If you previously granted 'Limited Access' to Photos, open iOS Settings → Apps → SafeMark → Photos and select 'Full Access' (or tap 'Select More Photos') to allow importing additional images.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq5_q">What file formats and iOS versions are supported?</summary>
+          <p data-i18n="faq5_a">SafeMark supports importing JPG, PNG, HEIC, and PDF files, and exporting clean JPG, PNG, or merged PDF documents. Requires iPhone running iOS 17.6 or later.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq6_q">How do I request a refund for an In-App Purchase?</summary>
+          <p data-i18n="faq6_a">All App Store payments and refunds are managed directly by Apple. Visit reportaproblem.apple.com, sign in with your Apple ID, select SafeMark Pro Lifetime, and follow Apple's refund steps.</p>
         </details>
       </div>
 
@@ -536,7 +619,7 @@
       <div class="contact-box">
         <div class="contact-info">
           <h3 data-i18n="contact_title">Need Direct Assistance?</h3>
-          <p data-i18n="contact_desc">Have a bug report, feature request, or App Store inquiry? Contact the developer directly—we typically respond within 24 hours.</p>
+          <p data-i18n="contact_desc">Have a bug report, feature suggestion, or App Store question? Contact the developer directly—we typically reply within 24 hours.</p>
         </div>
         <div class="contact-actions">
           <a class="btn-primary" href="mailto:startfrom2026@163.com?subject=SafeMark%20Support" data-i18n="btn_email">✉ Email Support</a>
@@ -546,234 +629,352 @@
     </section>
 
     <footer>
-      <p>© 2026 Wang Yang · SafeMark: ID Watermark &amp; Blur. All rights reserved.</p>
+      <p data-i18n="footer_text">© 2026 Wang Yang · SafeMark: ID Watermark &amp; Blur. All rights reserved.</p>
     </footer>
   </div>
 
   <script>
-    const translations = {
-      en: {
-        app_subtitle: "ID Watermark & Blur",
-        nav_privacy: "Privacy Policy",
-        nav_support: "Support",
-        hero_badge: "● 100% On-Device Processing · Zero Server Uploads",
-        hero_title: "Privacy Policy & Technical Support",
-        hero_desc: "SafeMark is engineered with a strict local-first architecture. Your ID cards, contracts, and sensitive documents never leave your iPhone.",
-        pill_1: "✓ Full-Screen Watermark",
-        pill_2: "✓ On-Device AI Redaction",
-        pill_3: "✓ GPS & EXIF Metadata Wipe",
-        pill_4: "✓ Works in Airplane Mode",
-        privacy_heading: "Privacy Policy",
-        effective_date: "Effective Date: December 5, 2026 · Developer: Wang Yang",
-        privacy_intro: "Your privacy is the core foundation of SafeMark: ID Watermark & Blur. We do not collect, store, transmit, or sell any personal data, photos, or documents you process with the app.",
-        p1_title: "1. Zero Cloud Upload",
-        p1_desc: "All watermarking, mosaic/blur redaction, PDF generation, and image compression run 100% locally on your iOS device using Apple CoreImage and ImageIO frameworks.",
-        p2_title: "2. Offline On-Device AI",
-        p2_desc: "Automatic text and face detection for one-tap redaction uses Apple's local Vision framework. No image pixels or recognized text are ever sent to external servers.",
-        p3_title: "3. Photo Library & Files",
-        p3_desc: "Photo Library and Files permissions are used solely to import items you explicitly select and save your protected output back to your device when requested.",
-        p4_title: "4. EXIF & GPS Removal",
-        p4_desc: "When EXIF stripping is enabled, SafeMark removes hidden GPS coordinates, camera serial details, and timestamps during export. Temporary cache files are automatically purged.",
-        p5_title: "5. No Analytics or Tracking",
-        p5_desc: "SafeMark contains zero third-party advertising SDKs, behavioral trackers, or user profiling analytics.",
-        p6_title: "6. In-App Purchases",
-        p6_desc: "Pro Lifetime purchases are processed securely by Apple App Store via StoreKit. We never receive or store your payment card or Apple ID billing credentials.",
-        support_heading: "Technical Support & FAQ",
-        faq1_q: "How do I restore my SafeMark Pro Lifetime purchase on a new iPhone?",
-        faq1_a: "Open SafeMark, tap the Pro crown banner on the home screen (or select a Pro feature), and tap "Restore Purchases" at the bottom. Make sure you are signed into the same Apple ID used for the original purchase.",
-        faq2_q: "Does SafeMark work completely offline without internet access?",
-        faq2_a: "Yes. Every feature—including diagonal watermarking, AI text/face auto-detection, mosaic blurring, EXIF metadata removal, and multi-page PDF export—works 100% offline, even in Airplane Mode.",
-        faq3_q: "How do I protect multiple ID pages and export them as one PDF?",
-        faq3_a: "Select up to 20 photos or PDF pages from Photos or Files, customize your watermark and redactions on each page, tap "Export" in the top-right corner, and choose "PDF" to generate a single merged document.",
-        faq4_q: "Why can't SafeMark see all of my photos when importing?",
-        faq4_a: "If you granted "Limited Access" to your Photo Library, go to iOS Settings → Apps → SafeMark → Photos and select "Full Access" (or tap "Select More Photos") to grant access to additional images.",
-        contact_title: "Need Direct Assistance?",
-        contact_desc: "Have a bug report, feature request, or App Store inquiry? Contact the developer directly—we typically respond within 24 hours.",
-        btn_email: "✉ Email Support",
-        btn_copy: "Copy Email",
-        btn_copied: "✓ Copied!"
-      },
-      "zh-Hant": {
-        app_subtitle: "證件防盜浮水印與打碼",
-        nav_privacy: "隱私權政策",
-        nav_support: "技術支援",
-        hero_badge: "● 100% 本機離線運算 · 絕不上傳伺服器",
-        hero_title: "隱私權政策與技術支援",
-        hero_desc: "SafeMark 採用嚴格的本機優先架構設計，您的身分證件、合約與敏感文件全程留存在 iPhone 本機，絕不會上傳至任何雲端。",
-        pill_1: "✓ 全螢幕防盜浮水印",
-        pill_2: "✓ 本機 AI 智慧打碼",
-        pill_3: "✓ 抹除 GPS 與 EXIF 資訊",
-        pill_4: "✓ 飛航模式完全可用",
-        privacy_heading: "隱私權政策",
-        effective_date: "生效日期：2026 年 12 月 5 日 · 開發者：Wang Yang",
-        privacy_intro: "保護您的隱私是 SafeMark 的核心設計原則。我們不會收集、儲存、傳輸或出售您在 App 中處理的任何個人資料、照片或文件。",
-        p1_title: "1. 零雲端上傳",
-        p1_desc: "所有浮水印繪製、馬賽克/模糊打碼、PDF 合併與圖片壓縮均透過 Apple CoreImage 與 ImageIO 框架在您的 iPhone 本機 100% 離線完成。",
-        p2_title: "2. 離線本機 AI 識別",
-        p2_desc: "一鍵打碼所使用的文字與人臉自動識別完全基於 Apple 本機 Vision 框架運行，不會將任何影像像素或文字傳送至外部伺服器。",
-        p3_title: "3. 相簿與檔案權限",
-        p3_desc: "相簿與「檔案」存取權限僅用於匯入您主動選擇的圖片或 PDF，並在您點擊儲存時將保護後的檔案寫回您的裝置。",
-        p4_title: "4. 抹除 EXIF 與 GPS 定位",
-        p4_desc: "開啟抹除 EXIF 功能後，SafeMark 會在匯出時徹底移除隱藏的 GPS 經緯度、拍攝時間與裝置資訊；所有暫存檔案在關閉頁面後自動清除。",
-        p5_title: "5. 無廣告與行為追蹤",
-        p5_desc: "SafeMark 不包含任何第三方廣告 SDK、行為追蹤器或使用者分析工具。",
-        p6_title: "6. App 內購買與安全",
-        p6_desc: "Pro 終身版購買透過 Apple App Store 的 StoreKit 安全結算，我們無法也不會取得您的信用卡或 Apple ID 付款資訊。",
-        support_heading: "技術支援與常見問題",
-        faq1_q: "更換新 iPhone 後如何恢復已購買的 SafeMark Pro 終身版？",
-        faq1_a: "開啟 SafeMark，點擊首頁頂部的 Pro 皇冠橫幅（或任一 Pro 功能），在購買頁面底部點擊「恢復購買」即可。請確認您已登入原購買時使用的 Apple ID。",
-        faq2_q: "沒有網路連線時，SafeMark 可以正常使用嗎？",
-        faq2_a: "完全可以。包含斜向滿版浮水印、AI 自動識別文字與人臉打碼、EXIF 定位抹除與多頁 PDF 匯出在內的所有功能均 100% 離線運作，飛航模式下也能正常使用。",
-        faq3_q: "如何一次保護多張證件並合併匯出為單一 PDF？",
-        faq3_a: "從相簿或「檔案」一次選取最多 20 張圖片或 PDF 頁面，逐頁調整浮水印與打碼後，點擊右上角「匯出」並切換至「PDF」格式即可合併分享。",
-        faq4_q: "為什麼匯入時只看得到部分相簿照片？",
-        faq4_a: "若您先前選擇了「限制存取」相簿，請前往 iOS「設定」→「App」→「SafeMark」→「照片」，改為「完整取用」（或點擊「選取更多照片」）即可。",
-        contact_title: "需要進一步協助？",
-        contact_desc: "如有問題回報、功能建議或 App Store 購買疑問，歡迎直接來信聯繫開發者，我們通常會在 24 小時內回覆。",
-        btn_email: "✉ 寄送支援郵件",
-        btn_copy: "複製信箱",
-        btn_copied: "✓ 已複製！"
-      },
-      ja: {
-        app_subtitle: "本人確認書類の透かし・モザイク保護",
-        nav_privacy: "プライバシーポリシー",
-        nav_support: "サポート",
-        hero_badge: "● 100% 端末内オフライン処理 · 外部送信ゼロ",
-        hero_title: "プライバシーポリシー & テクニカルサポート",
-        hero_desc: "SafeMark は厳格なローカル完結設計を採用しています。身分証や契約書などの重要書類が iPhone の外部へ送信されることは一切ありません。",
-        pill_1: "✓ 全面斜め透かし保護",
-        pill_2: "✓ 端末内AI自動モザイク",
-        pill_3: "✓ GPS・EXIF情報完全削除",
-        pill_4: "✓ 機内モードでも動作",
-        privacy_heading: "プライバシーポリシー",
-        effective_date: "施行日：2026年12月5日 · 開発者：Wang Yang",
-        privacy_intro: "お客様のプライバシー保護は SafeMark の最優先事項です。アプリで処理される写真、書類、個人データを収集・保存・外部送信・販売することは一切ありません。",
-        p1_title: "1. クラウドアップロードゼロ",
-        p1_desc: "透かし合成、モザイク／ぼかし処理、PDF作成、画像圧縮はすべて Apple の CoreImage と ImageIO を用いて端末内で100%完結します。",
-        p2_title: "2. オフライン端末内AI検出",
-        p2_desc: "文字や顔の自動検出には Apple のローカル Vision フレームワークを使用しており、画像データや認識テキストが外部サーバーに送信されることはありません。",
-        p3_title: "3. 写真ライブラリとファイル権限",
-        p3_desc: "写真およびファイルへのアクセス権限は、ユーザーが選択したデータの読み込みと保護済みファイルの保存のみに使用されます。",
-        p4_title: "4. EXIF・GPS情報の削除",
-        p4_desc: "EXIF削除を有効にすると、書き出し時にGPS位置情報、撮影日時、端末モデル情報などが完全に消去されます。一時キャッシュも自動で破棄されます。",
-        p5_title: "5. 広告・トラッキングなし",
-        p5_desc: "SafeMark には第三者の広告SDK、行動トラッキング、解析ツールは一切組み込まれていません。",
-        p6_title: "6. アプリ内課金について",
-        p6_desc: "Pro 買い切り版の決済は Apple App Store（StoreKit）を通じて安全に処理され、開発者が決済情報を受け取ることはありません。",
-        support_heading: "テクニカルサポート & よくある質問",
-        faq1_q: "機種変更後に SafeMark Pro 買い切り版を復元するには？",
-        faq1_a: "SafeMark を開き、ホーム画面上部の Pro バナー（または Pro 機能）をタップし、画面下部の「購入を復元」を選択してください。購入時と同じ Apple ID でサインインしている必要があります。",
-        faq2_q: "インターネット接続がない状態でもすべての機能が使えますか？",
-        faq2_a: "はい。全面透かし、AI文字・顔自動検出モザイク、EXIF削除、複数ページPDF書き出しなど、すべての機能が機内モードでも100%オフラインで動作します。",
-        faq3_q: "複数枚の書類をまとめて1つのPDFに書き出す方法は？",
-        faq3_a: "写真またはファイルから最大20枚を選択し、各ページの透かしやモザイクを調整後、右上の「書き出し」から「PDF」を選択すると1つのPDFファイルとして共有できます。",
-        faq4_q: "写真選択時に一部の写真しか表示されない場合は？",
-        faq4_a: "写真アクセスが「制限付き」になっている場合は、iOSの「設定」→「アプリ」→「SafeMark」→「写真」から「フルアクセス」に変更してください。",
-        contact_title: "直接のお問い合わせ",
-        contact_desc: "不具合のご報告や機能のご要望がございましたら、開発者までメールでお気軽にご連絡ください。通常24時間以内に返信いたします。",
-        btn_email: "✉ サポートにメール",
-        btn_copy: "メールをコピー",
-        btn_copied: "✓ コピー完了"
-      },
-      ko: {
-        app_subtitle: "신분증 도용 방지 워터마크 & 모자이크",
-        nav_privacy: "개인정보 처리방침",
-        nav_support: "기술 지원",
-        hero_badge: "● 100% 기기 내 오프라인 처리 · 서버 전송 제로",
-        hero_title: "개인정보 처리방침 및 기술 지원",
-        hero_desc: "SafeMark는 철저한 로컬 우선 아키텍처로 설계되었습니다. 신분증, 계약서 등 민감한 문서는 iPhone 외부로 절대 전송되지 않습니다.",
-        pill_1: "✓ 전체 화면 사선 워터마크",
-        pill_2: "✓ 온디바이스 AI 모자이크",
-        pill_3: "✓ GPS · EXIF 메타데이터 삭제",
-        pill_4: "✓ 비행기 모드 완벽 지원",
-        privacy_heading: "개인정보 처리방침",
-        effective_date: "시행일: 2026년 12월 5일 · 개발자: Wang Yang",
-        privacy_intro: "사용자의 개인정보 보호는 SafeMark의 핵심 가치입니다. 앱에서 처리하는 어떠한 사진, 문서, 개인정보도 수집, 저장, 전송 또는 판매하지 않습니다.",
-        p1_title: "1. 클라우드 업로드 제로",
-        p1_desc: "모든 워터마크, 모자이크/블러 처리, PDF 병합 및 이미지 압축은 Apple CoreImage와 ImageIO를 통해 iPhone 기기 내에서 100% 오프라인으로 실행됩니다.",
-        p2_title: "2. 오프라인 온디바이스 AI",
-        p2_desc: "원탭 가리기용 텍스트 및 얼굴 자동 인식은 Apple 로컬 Vision 프레임워크를 사용하며, 외부 서버로 이미지나 텍스트를 전송하지 않습니다.",
-        p3_title: "3. 사진 보관함 및 파일 권한",
-        p3_desc: "사진 및 파일 접근 권한은 사용자가 직접 선택한 항목을 불러오고 보호된 결과물을 기기에 저장하는 용도로만 사용됩니다.",
-        p4_title: "4. EXIF 및 GPS 정보 제거",
-        p4_desc: "EXIF 삭제 옵션을 켜면 내보내기 시 숨겨진 GPS 위치 좌표, 촬영 시간 및 기기 모델 정보가 완전히 제거되며 임시 캐시도 자동 삭제됩니다.",
-        p5_title: "5. 광고 및 추적 도구 없음",
-        p5_desc: "SafeMark에는 제3자 광고 SDK, 사용자 행동 추적기 또는 프로파일링 분석 도구가 전혀 포함되어 있지 않습니다.",
-        p6_title: "6. 앱 내 구입",
-        p6_desc: "Pro 평생 소장 결제는 Apple App Store의 StoreKit을 통해 안전하게 처리되며, 개발자는 결제 카드나 Apple ID 청구 정보를 수집하지 않습니다.",
-        support_heading: "기술 지원 및 자주 묻는 질문",
-        faq1_q: "새 iPhone에서 SafeMark Pro 평생 소장 구매 내역을 어떻게 복원하나요?",
-        faq1_a: "SafeMark를 열고 홈 화면 상단의 Pro 배너(또는 Pro 기능)를 누른 뒤 하단의 '구매 복원'을 탭하세요. 처음 구매할 때 사용한 Apple ID로 로그인되어 있는지 확인해 주세요.",
-        faq2_q: "인터넷 연결 없이 완전 오프라인으로 작동하나요?",
-        faq2_a: "네. 전체 화면 워터마크, AI 텍스트·얼굴 자동 인식 모자이크, EXIF 삭제, 다중 페이지 PDF 내보내기 등 모든 기능이 비행기 모드에서도 100% 오프라인으로 작동합니다.",
-        faq3_q: "신분증 앞뒤면 등 여러 장을 하나의 PDF로 묶어 내보내려면 어떻게 하나요?",
-        faq3_a: "사진 또는 파일에서 최대 20장을 선택해 각 페이지의 워터마크와 가리기를 설정한 후, 우측 상단 '내보내기'에서 'PDF'를 선택하면 단일 PDF 파일로 병합됩니다.",
-        faq4_q: "사진을 불러올 때 일부 사진만 보이는 이유가 무엇인가요?",
-        faq4_a: "사진 접근 권한이 '제한된 접근'으로 설정된 경우 iOS 설정 → 앱 → SafeMark → 사진에서 '전체 접근'으로 변경해 주세요.",
-        contact_title: "직접 문의가 필요하신가요?",
-        contact_desc: "버그 제보, 기능 제안 또는 App Store 관련 문의가 있으시면 개발자에게 직접 이메일을 보내주세요. 보통 24시간 이내에 답변드립니다.",
-        btn_email: "✉ 지원 이메일 보내기",
-        btn_copy: "이메일 복사",
-        btn_copied: "✓ 복사됨!"
+    (function () {
+      const translations = {
+  "en": {
+    "page_title": "SafeMark — Privacy Policy & Technical Support",
+    "app_subtitle": "ID Watermark & Blur",
+    "nav_privacy": "Privacy Policy",
+    "nav_support": "Technical Support",
+    "hero_badge": "● 100% On-Device Processing · Zero Cloud Uploads",
+    "hero_title": "Privacy Policy & Technical Support",
+    "hero_desc": "SafeMark is built on a strict local-first architecture. Your ID cards, passports, contracts, and sensitive documents are processed entirely on your iPhone and never leave your device.",
+    "pill_1": "✓ Full-Screen Watermark",
+    "pill_2": "✓ On-Device AI Redaction",
+    "pill_3": "✓ GPS & EXIF Metadata Wipe",
+    "pill_4": "✓ Works in Airplane Mode",
+    "privacy_heading": "Privacy Policy",
+    "effective_date": "Effective Date: December 5, 2026 · Last Updated: December 5, 2026 · Developer: Wang Yang",
+    "privacy_intro": "Protecting your privacy is the core purpose of SafeMark: ID Watermark & Blur. We do not collect, store, transmit, track, or sell any personal data, photos, PDFs, or documents you process with the app.",
+    "p1_title": "1. Zero Data Collection & Zero Cloud Upload",
+    "p1_desc": "SafeMark operates completely offline. All watermarking, mosaic/blur redaction, EXIF stripping, and PDF generation run 100% locally on your iPhone using Apple's CoreImage, ImageIO, and PDFKit frameworks. We have no backend servers and never receive your files.",
+    "p2_title": "2. Offline On-Device AI Recognition",
+    "p2_desc": "One-tap auto-detection of text and faces uses Apple's local Vision framework directly on your device's Neural Engine. Neither image pixels nor recognized text are ever transmitted externally.",
+    "p3_title": "3. Photo Library & Files Permissions",
+    "p3_desc": "Access to your Photo Library and Files app is strictly limited to importing the specific images or PDFs you choose and saving your protected output back to your device when you tap Save or Share.",
+    "p4_title": "4. EXIF / GPS Removal & Temporary Cache",
+    "p4_desc": "When EXIF stripping is enabled, SafeMark removes hidden GPS coordinates, timestamps, and camera metadata during export. Temporary export files are stored only in the app's sandbox cache and are automatically purged when you close the export screen.",
+    "p5_title": "5. No Third-Party SDKs or Analytics",
+    "p5_desc": "SafeMark contains zero third-party advertising SDKs, crash-reporting trackers, behavioral analytics, or cross-app tracking identifiers (IDFA).",
+    "p6_title": "6. In-App Purchases & Billing",
+    "p6_desc": "SafeMark Pro Lifetime is a one-time non-consumable purchase processed securely by Apple via StoreKit. We never access, collect, or store your Apple ID, payment method, or billing address.",
+    "p7_title": "7. Children's Privacy",
+    "p7_desc": "Because SafeMark does not collect any personal information from any user, we do not knowingly or unknowingly collect data from children under 13 (or the applicable age of digital consent in your region).",
+    "p8_title": "8. Policy Updates & Contact",
+    "p8_desc": "If we ever update this Privacy Policy, the revised version and effective date will be posted on this page. For any privacy inquiries, please contact the developer at startfrom2026@163.com.",
+    "support_heading": "Technical Support & User Guide",
+    "guide_title": "Quick Start Guide",
+    "step1_title": "1. Import Photos or PDFs",
+    "step1_desc": "Tap Photos or Files on the home screen to select up to 20 images or PDF pages (1 file at a time in Free mode, up to 20 in Pro).",
+    "step2_title": "2. Watermark & AI Redact",
+    "step2_desc": "Apply a full-screen diagonal anti-theft watermark preset, then switch to Redact to tap AI-detected text/faces or draw custom mosaic/blur boxes.",
+    "step3_title": "3. Strip EXIF & Export",
+    "step3_desc": "Tap Export, enable EXIF & GPS removal, and save clean JPG/PNG images to Photos or share a single merged multi-page PDF.",
+    "faq_heading": "Frequently Asked Questions",
+    "faq1_q": "How do I restore my SafeMark Pro Lifetime purchase on a new iPhone?",
+    "faq1_a": "Open SafeMark, tap the Pro crown banner at the top of the home screen (or tap any Pro feature), and tap 'Restore Purchases' at the bottom of the screen. Ensure you are signed into the same Apple ID used for the original purchase.",
+    "faq2_q": "Does SafeMark work completely offline without internet access?",
+    "faq2_a": "Yes. Every core feature—full-screen diagonal watermarking, AI text and face auto-detection, mosaic/blur redaction, EXIF/GPS metadata removal, and multi-page PDF export—runs 100% offline, even in Airplane Mode.",
+    "faq3_q": "How do I protect front/back IDs and export them as one PDF?",
+    "faq3_a": "Select multiple photos or PDF pages from Photos or Files, customize watermarks and redactions on each page by swiping left/right, tap 'Export' in the top-right corner, and switch the format button to 'PDF' to preview and share a single merged PDF.",
+    "faq4_q": "Why can't SafeMark see all of my photos when importing?",
+    "faq4_a": "If you previously granted 'Limited Access' to Photos, open iOS Settings → Apps → SafeMark → Photos and select 'Full Access' (or tap 'Select More Photos') to allow importing additional images.",
+    "faq5_q": "What file formats and iOS versions are supported?",
+    "faq5_a": "SafeMark supports importing JPG, PNG, HEIC, and PDF files, and exporting clean JPG, PNG, or merged PDF documents. Requires iPhone running iOS 17.6 or later.",
+    "faq6_q": "How do I request a refund for an In-App Purchase?",
+    "faq6_a": "All App Store payments and refunds are managed directly by Apple. Visit reportaproblem.apple.com, sign in with your Apple ID, select SafeMark Pro Lifetime, and follow Apple's refund steps.",
+    "contact_title": "Need Direct Assistance?",
+    "contact_desc": "Have a bug report, feature suggestion, or App Store question? Contact the developer directly—we typically reply within 24 hours.",
+    "btn_email": "✉ Email Support",
+    "btn_copy": "Copy Email",
+    "btn_copied": "✓ Copied!",
+    "footer_text": "© 2026 Wang Yang · SafeMark: ID Watermark & Blur. All rights reserved."
+  },
+  "zh-Hant": {
+    "page_title": "SafeMark — 隱私權政策與技術支援",
+    "app_subtitle": "證件防盜浮水印與打碼",
+    "nav_privacy": "隱私權政策",
+    "nav_support": "技術支援",
+    "hero_badge": "● 100% 本機離線運算 · 絕不上傳雲端",
+    "hero_title": "隱私權政策與技術支援",
+    "hero_desc": "SafeMark 採用嚴格的本機優先架構設計。您的身分證、護照、合約與敏感文件全程留存在 iPhone 本機處理，絕不會離開您的裝置。",
+    "pill_1": "✓ 全螢幕防盜浮水印",
+    "pill_2": "✓ 本機 AI 智慧打碼",
+    "pill_3": "✓ 抹除 GPS 與 EXIF 資訊",
+    "pill_4": "✓ 飛航模式完全可用",
+    "privacy_heading": "隱私權政策",
+    "effective_date": "生效日期：2026 年 12 月 5 日 · 最後更新：2026 年 12 月 5 日 · 開發者：Wang Yang",
+    "privacy_intro": "保護您的隱私是 SafeMark: ID Watermark & Blur 的核心使命。我們不會收集、儲存、傳輸、追蹤或出售您在 App 中處理的任何個人資料、照片、PDF 或文件。",
+    "p1_title": "1. 零資料收集與零雲端上傳",
+    "p1_desc": "SafeMark 完全離線運作。所有浮水印繪製、馬賽克/模糊打碼、EXIF 抹除與 PDF 合併皆透過 Apple 的 CoreImage、ImageIO 與 PDFKit 框架於您的 iPhone 本機 100% 獨立完成。我們沒有後端伺服器，也絕不會收到您的檔案。",
+    "p2_title": "2. 離線本機 AI 識別",
+    "p2_desc": "一鍵打碼所使用的文字與人臉自動識別完全基於 Apple 本機 Vision 框架在裝置端神經網路引擎執行，絕不會將任何影像像素或辨識文字傳送至外部伺服器。",
+    "p3_title": "3. 相簿與檔案權限說明",
+    "p3_desc": "相簿與「檔案」存取權限僅用於匯入您主動選取的特定圖片或 PDF，並在您點擊儲存或分享時將保護後的檔案寫回您的裝置。",
+    "p4_title": "4. 抹除 EXIF / GPS 與暫存清理",
+    "p4_desc": "開啟抹除 EXIF 功能後，SafeMark 會在匯出時徹底移除隱藏的 GPS 經緯度座標、拍攝時間與相機裝置資訊；所有匯出暫存檔僅存於 App 沙盒快取中，關閉匯出頁面後會自動清除。",
+    "p5_title": "5. 無第三方 SDK 與行為追蹤",
+    "p5_desc": "SafeMark 不包含任何第三方廣告 SDK、當機回報追蹤器、行為分析工具或跨 App 追蹤識別碼（IDFA）。",
+    "p6_title": "6. App 內購買與帳單安全",
+    "p6_desc": "SafeMark Pro 終身版為一次性非消耗型買斷項目，透過 Apple StoreKit 安全結算。我們無法也不會存取、收集或儲存您的 Apple ID、付款方式或帳單地址。",
+    "p7_title": "7. 兒童隱私保護",
+    "p7_desc": "由於 SafeMark 不收集任何使用者的個人資訊，我們絕不會在知情或不知情的情況下收集 13 歲以下（或當地法定年齡以下）兒童的任何資料。",
+    "p8_title": "8. 政策更新與聯絡方式",
+    "p8_desc": "若本隱私權政策有任何修訂，更新版本與生效日期將公布於此頁面。如有任何隱私疑問，請來信至 startfrom2026@163.com 聯繫開發者。",
+    "support_heading": "技術支援與使用指南",
+    "guide_title": "快速上手指南",
+    "step1_title": "1. 匯入照片或 PDF",
+    "step1_desc": "點擊首頁的「相簿」或「檔案」選取圖片或 PDF 頁面（免費版單次 1 張，Pro 版支援一次批次處理最多 20 張）。",
+    "step2_title": "2. 加上浮水印與 AI 打碼",
+    "step2_desc": "一鍵套用滿版斜向防盜浮水印範本，切換至「打碼遮擋」後點選 AI 自動框選的文字與人臉，或手動塗抹馬賽克／模糊。",
+    "step3_title": "3. 抹除 EXIF 並匯出",
+    "step3_desc": "點擊右上角「匯出」，開啟抹除 EXIF 與 GPS 定位，即可儲存乾淨的 JPG／PNG 至相簿，或合併匯出單一多頁 PDF。",
+    "faq_heading": "常見問題（FAQ）",
+    "faq1_q": "更換新 iPhone 後如何恢復已購買的 SafeMark Pro 終身版？",
+    "faq1_a": "開啟 SafeMark，點擊首頁頂部的 Pro 皇冠橫幅（或任一 Pro 功能），在購買畫面底部點擊「恢復購買」即可。請確認您已登入原購買時使用的同一個 Apple ID。",
+    "faq2_q": "沒有網路連線時，SafeMark 可以完全離線使用嗎？",
+    "faq2_a": "完全可以。包含全螢幕斜向浮水印、AI 自動識別文字與人臉打碼、EXIF／GPS 抹除與多頁 PDF 匯出在內的所有核心功能均 100% 離線運作，飛航模式下也能正常使用。",
+    "faq3_q": "如何一次保護正反面證件並合併匯出為單一 PDF？",
+    "faq3_a": "從相簿或「檔案」一次選取多張圖片或 PDF 頁面，左右滑動逐頁調整浮水印與打碼後，點擊右上角「匯出」並將格式切換至「PDF」，即可即時預覽並分享單一合併 PDF。",
+    "faq4_q": "為什麼匯入時只看得到部分相簿照片？",
+    "faq4_a": "若您先前授予了「限制存取」相簿權限，請前往 iOS「設定」→「App」→「SafeMark」→「照片」，改選「完整取用」（或點擊「選取更多照片」）即可。",
+    "faq5_q": "支援哪些檔案格式與 iOS 系統版本？",
+    "faq5_a": "SafeMark 支援匯入 JPG、PNG、HEIC 與 PDF 檔案，並支援匯出無痕 JPG、PNG 或合併多頁 PDF。需使用 iOS 17.6 或以上版本的 iPhone。",
+    "faq6_q": "如何申請 App 內購買退款？",
+    "faq6_a": "所有 App Store 付款與退款均由 Apple 直接處理。請前往 reportaproblem.apple.com 登入您的 Apple ID，選擇 SafeMark Pro 終身版並依指示提出申請。",
+    "contact_title": "需要直接協助？",
+    "contact_desc": "如有問題回報、功能建議或 App Store 相關疑問，歡迎直接來信聯繫開發者，我們通常會在 24 小時內回覆。",
+    "btn_email": "✉ 寄送支援郵件",
+    "btn_copy": "複製信箱",
+    "btn_copied": "✓ 已複製！",
+    "footer_text": "© 2026 Wang Yang · SafeMark: ID Watermark & Blur. 保留所有權利。"
+  },
+  "ja": {
+    "page_title": "SafeMark — プライバシーポリシー & テクニカルサポート",
+    "app_subtitle": "本人確認書類の透かし・モザイク保護",
+    "nav_privacy": "プライバシーポリシー",
+    "nav_support": "テクニカルサポート",
+    "hero_badge": "● 100% 端末内オフライン処理 · 外部送信ゼロ",
+    "hero_title": "プライバシーポリシー & テクニカルサポート",
+    "hero_desc": "SafeMark は厳格なローカル完結設計を採用しています。免許証、パスポート、契約書などの重要書類はすべて iPhone 内で処理され、外部へ送信されることは一切ありません。",
+    "pill_1": "✓ 全面斜め透かし保護",
+    "pill_2": "✓ 端末内AI自動モザイク",
+    "pill_3": "✓ GPS・EXIF情報完全削除",
+    "pill_4": "✓ 機内モードでも動作",
+    "privacy_heading": "プライバシーポリシー",
+    "effective_date": "施行日：2026年12月5日 · 最終更新：2026年12月5日 · 開発者：Wang Yang",
+    "privacy_intro": "お客様のプライバシー保護は SafeMark: ID Watermark & Blur の最優先事項です。アプリで処理する個人データ、写真、PDF、書類を収集・保存・外部送信・追跡・販売することは一切ありません。",
+    "p1_title": "1. データ収集ゼロ・クラウド送信ゼロ",
+    "p1_desc": "SafeMark は完全にオフラインで動作します。透かし合成、モザイク／ぼかし処理、EXIF削除、PDF結合はすべて Apple の CoreImage・ImageIO・PDFKit を用いて端末内で100%完結します。外部サーバーは一切使用していません。",
+    "p2_title": "2. オフライン端末内AI認識",
+    "p2_desc": "ワンタップモザイク用の文字・顔自動検出は Apple のローカル Vision フレームワークを使用し、端末内で直接実行されます。画像データや認識テキストが外部に送信されることはありません。",
+    "p3_title": "3. 写真ライブラリとファイル権限",
+    "p3_desc": "写真およびファイルへのアクセス権限は、ユーザーが選択した画像・PDFの読み込みと、保存／共有時の書き出しのみに使用されます。",
+    "p4_title": "4. EXIF・GPS削除と一時キャッシュ消去",
+    "p4_desc": "EXIF削除を有効にすると、書き出し時にGPS位置情報、撮影日時、端末モデル情報などが完全に消去されます。一時ファイルはアプリ内のサンドボックスにのみ生成され、書き出し画面を閉じると自動削除されます。",
+    "p5_title": "5. 第三者SDK・トラッキングなし",
+    "p5_desc": "SafeMark には第三者の広告SDK、行動解析ツール、クラッシュ追跡SDK、広告識別子（IDFA）は一切組み込まれていません。",
+    "p6_title": "6. アプリ内課金と決済",
+    "p6_desc": "SafeMark Pro 買い切り版は Apple StoreKit を通じて安全に決済されます。開発者がお客様の Apple ID やクレジットカード情報を受け取ることはありません。",
+    "p7_title": "7. 子どものプライバシー",
+    "p7_desc": "SafeMark はすべてのユーザーから個人情報を一切収集しないため、13歳未満（または各地域の法定年齢未満）の子どもからデータを収集することもありません。",
+    "p8_title": "8. ポリシーの改定とお問い合わせ",
+    "p8_desc": "本ポリシーを更新した場合は、本ページにて改定内容と施行日を公開します。プライバシーに関するお問い合わせは startfrom2026@163.com までご連絡ください。",
+    "support_heading": "テクニカルサポート & ご利用ガイド",
+    "guide_title": "クイックスタートガイド",
+    "step1_title": "1. 写真またはPDFを読み込む",
+    "step1_desc": "ホーム画面の「写真」または「ファイル」から画像やPDFページを選択します（無料版は1枚ずつ、Pro版は最大20枚まとめて処理可能）。",
+    "step2_title": "2. 透かし＆AIモザイクを適用",
+    "step2_desc": "全面斜め透かしプリセットを適用し、「モザイク」タブでAI自動検出された文字や顔をタップするか、手動で隠す範囲を指定します。",
+    "step3_title": "3. EXIFを削除して書き出し",
+    "step3_desc": "右上の「書き出し」からEXIF・GPS削除をオンにし、クリーンなJPG／PNGとして保存、または1つの結合PDFとして共有できます。",
+    "faq_heading": "よくある質問（FAQ）",
+    "faq1_q": "機種変更後に SafeMark Pro 買い切り版を復元するには？",
+    "faq1_a": "SafeMark を開き、ホーム画面上部の Pro バナー（または Pro 機能）をタップし、画面下部の「購入を復元」を選択してください。購入時と同じ Apple ID でサインインしている必要があります。",
+    "faq2_q": "インターネット接続がない状態でもすべての機能が使えますか？",
+    "faq2_a": "はい。全面斜め透かし、AI文字・顔自動検出モザイク、EXIF／GPS削除、複数ページPDF書き出しなど、すべての機能が機内モードでも100%オフラインで動作します。",
+    "faq3_q": "免許証の表裏などをまとめて1つのPDFに書き出す方法は？",
+    "faq3_a": "写真またはファイルから複数枚を選択し、左右スワイプで各ページの透かしやモザイクを調整した後、右上の「書き出し」から形式を「PDF」に切り替えると1つのPDFとして共有できます。",
+    "faq4_q": "写真選択時に一部の写真しか表示されない場合は？",
+    "faq4_a": "写真アクセスが「制限付き」になっている場合は、iOSの「設定」→「アプリ」→「SafeMark」→「写真」から「フルアクセス」に変更してください。",
+    "faq5_q": "対応しているファイル形式とiOSバージョンは？",
+    "faq5_a": "JPG・PNG・HEIC・PDF の読み込みと、JPG・PNG・結合PDF の書き出しに対応しています。iOS 17.6 以降の iPhone でご利用いただけます。",
+    "faq6_q": "アプリ内課金の返金を申請するには？",
+    "faq6_a": "App Store の決済および返金は Apple が直接管理しています。reportaproblem.apple.com に Apple ID でサインインし、手順に沿って申請してください。",
+    "contact_title": "直接のお問い合わせ",
+    "contact_desc": "不具合のご報告や機能のご要望がございましたら、開発者までメールでお気軽にご連絡ください。通常24時間以内に返信いたします。",
+    "btn_email": "✉ サポートにメール",
+    "btn_copy": "メールをコピー",
+    "btn_copied": "✓ コピー完了",
+    "footer_text": "© 2026 Wang Yang · SafeMark: ID Watermark & Blur. All rights reserved."
+  },
+  "ko": {
+    "page_title": "SafeMark — 개인정보 처리방침 및 기술 지원",
+    "app_subtitle": "신분증 도용 방지 워터마크 & 모자이크",
+    "nav_privacy": "개인정보 처리방침",
+    "nav_support": "기술 지원",
+    "hero_badge": "● 100% 기기 내 오프라인 처리 · 서버 전송 제로",
+    "hero_title": "개인정보 처리방침 및 기술 지원",
+    "hero_desc": "SafeMark는 철저한 로컬 우선 아키텍처로 설계되었습니다. 신분증, 여권, 계약서 등 민감한 문서는 전 과정이 iPhone 기기 내에서 처리되며 외부로 절대 전송되지 않습니다.",
+    "pill_1": "✓ 전체 화면 사선 워터마크",
+    "pill_2": "✓ 온디바이스 AI 모자이크",
+    "pill_3": "✓ GPS · EXIF 메타데이터 삭제",
+    "pill_4": "✓ 비행기 모드 완벽 지원",
+    "privacy_heading": "개인정보 처리방침",
+    "effective_date": "시행일: 2026년 12월 5일 · 최종 수정일: 2026년 12월 5일 · 개발자: Wang Yang",
+    "privacy_intro": "사용자의 개인정보 보호는 SafeMark: ID Watermark & Blur의 핵심 원칙입니다. 앱에서 처리하는 어떠한 개인정보, 사진, PDF 또는 문서도 수집, 저장, 전송, 추적 또는 판매하지 않습니다.",
+    "p1_title": "1. 데이터 수집 제로 및 클라우드 업로드 없음",
+    "p1_desc": "SafeMark는 완전히 오프라인으로 작동합니다. 모든 워터마크, 모자이크/블러 처리, EXIF 삭제 및 PDF 병합은 Apple의 CoreImage, ImageIO 및 PDFKit을 통해 iPhone 기기 내에서 100% 로컬로 실행됩니다. 별도의 백엔드 서버가 없습니다.",
+    "p2_title": "2. 오프라인 온디바이스 AI 인식",
+    "p2_desc": "원탭 가리기용 텍스트 및 얼굴 자동 인식은 Apple의 로컬 Vision 프레임워크를 기기 내에서 직접 실행하며, 이미지 픽셀이나 인식된 텍스트를 외부 서버로 전송하지 않습니다.",
+    "p3_title": "3. 사진 보관함 및 파일 접근 권한",
+    "p3_desc": "사진 및 파일 접근 권한은 사용자가 직접 선택한 항목을 불러오고 저장 또는 공유를 탭할 때 보호된 결과물을 기기에 저장하는 용도로만 사용됩니다.",
+    "p4_title": "4. EXIF / GPS 제거 및 임시 캐시 정리",
+    "p4_desc": "EXIF 삭제 옵션을 켜면 내보내기 시 숨겨진 GPS 위치 좌표, 촬영 시간 및 카메라 기기 정보가 완전히 제거됩니다. 임시 파일은 앱 샌드박스 캐시에만 저장되며 내보내기 화면을 닫으면 자동 삭제됩니다.",
+    "p5_title": "5. 제3자 SDK 및 추적 도구 없음",
+    "p5_desc": "SafeMark에는 제3자 광고 SDK, 사용자 행동 분석 도구, 크래시 추적기 또는 앱 간 추적 식별자(IDFA)가 전혀 포함되어 있지 않습니다.",
+    "p6_title": "6. 앱 내 구입 및 결제",
+    "p6_desc": "SafeMark Pro 평생 소장 결제는 Apple App Store의 StoreKit을 통해 안전하게 처리됩니다. 개발자는 사용자의 Apple ID, 결제 수단 또는 청구지 주소를 수집하거나 저장하지 않습니다.",
+    "p7_title": "7. 아동 개인정보 보호",
+    "p7_desc": "SafeMark는 모든 사용자로부터 어떠한 개인정보도 수집하지 않으므로, 만 13세 미만(또는 해당 지역의 법적 동의 연령 미만) 아동의 데이터도 수집하지 않습니다.",
+    "p8_title": "8. 방침 변경 및 문의처",
+    "p8_desc": "본 개인정보 처리방침이 변경될 경우 수정된 내용과 시행일이 이 페이지에 게시됩니다. 개인정보 관련 문의는 startfrom2026@163.com 으로 연락해 주세요.",
+    "support_heading": "기술 지원 및 사용 가이드",
+    "guide_title": "빠른 시작 가이드",
+    "step1_title": "1. 사진 또는 PDF 불러오기",
+    "step1_desc": "홈 화면에서 '사진' 또는 '파일'을 탭해 이미지나 PDF 페이지를 선택합니다(무료 버전 1장, Pro 버전 최대 20장 일괄 처리).",
+    "step2_title": "2. 워터마크 및 AI 모자이크 적용",
+    "step2_desc": "전체 화면 사선 워터마크 프리셋을 적용한 뒤 '가리기' 탭에서 AI가 자동 인식한 텍스트·얼굴을 탭하거나 직접 모자이크/블러 영역을 지정하세요.",
+    "step3_title": "3. EXIF 삭제 후 내보내기",
+    "step3_desc": "우측 상단 '내보내기'에서 EXIF 및 GPS 삭제를 켜고 깔끔한 JPG/PNG로 저장하거나 하나의 다중 페이지 PDF로 병합해 공유하세요.",
+    "faq_heading": "자주 묻는 질문 (FAQ)",
+    "faq1_q": "새 iPhone에서 SafeMark Pro 평생 소장 구매 내역을 어떻게 복원하나요?",
+    "faq1_a": "SafeMark를 열고 홈 화면 상단의 Pro 배너(또는 Pro 기능)를 누른 뒤 하단의 '구매 복원'을 탭하세요. 처음 구매할 때 사용한 동일한 Apple ID로 로그인되어 있어야 합니다.",
+    "faq2_q": "인터넷 연결 없이 완전 오프라인으로 작동하나요?",
+    "faq2_a": "네. 전체 화면 사선 워터마크, AI 텍스트·얼굴 자동 인식 모자이크, EXIF·GPS 삭제, 다중 페이지 PDF 내보내기 등 모든 핵심 기능이 비행기 모드에서도 100% 오프라인으로 작동합니다.",
+    "faq3_q": "신분증 앞뒤면 등 여러 장을 하나의 PDF로 묶어 내보내려면 어떻게 하나요?",
+    "faq3_a": "사진 또는 파일에서 여러 장을 선택해 좌우 스와이프로 각 페이지의 워터마크와 가리기를 설정한 후, 우측 상단 '내보내기'에서 형식을 'PDF'로 전환하면 단일 PDF로 병합 및 공유할 수 있습니다.",
+    "faq4_q": "사진을 불러올 때 일부 사진만 보이는 이유가 무엇인가요?",
+    "faq4_a": "사진 접근 권한이 '제한된 접근'으로 설정된 경우 iOS 설정 → 앱 → SafeMark → 사진에서 '전체 접근'으로 변경하거나 '더 많은 사진 선택'을 탭해 주세요.",
+    "faq5_q": "지원되는 파일 형식과 iOS 버전은 어떻게 되나요?",
+    "faq5_a": "JPG, PNG, HEIC 및 PDF 불러오기와 JPG, PNG, 병합 PDF 내보내기를 지원합니다. iOS 17.6 이상이 설치된 iPhone에서 사용할 수 있습니다.",
+    "faq6_q": "앱 내 구입 환불은 어떻게 요청하나요?",
+    "faq6_a": "모든 App Store 결제 및 환불은 Apple에서 직접 처리합니다. reportaproblem.apple.com 에 Apple ID로 로그인한 뒤 SafeMark Pro 평생 소장을 선택해 환불을 신청해 주세요.",
+    "contact_title": "직접 문의가 필요하신가요?",
+    "contact_desc": "버그 제보, 기능 제안 또는 App Store 관련 문의가 있으시면 개발자에게 직접 이메일을 보내주세요. 보통 24시간 이내에 답변드립니다.",
+    "btn_email": "✉ 지원 이메일 보내기",
+    "btn_copy": "이메일 복사",
+    "btn_copied": "✓ 복사됨!",
+    "footer_text": "© 2026 Wang Yang · SafeMark: ID Watermark & Blur. All rights reserved."
+  }
+};
+
+      const langButtons = document.querySelectorAll(".lang-btn");
+      const i18nElements = document.querySelectorAll("[data-i18n]");
+      const navLinks = document.querySelectorAll(".nav-link");
+      let currentLang = "en";
+
+      function setLanguage(lang) {
+        if (!translations[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.title = translations[lang].page_title;
+
+        i18nElements.forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (translations[lang][key] !== undefined) {
+            el.textContent = translations[lang][key];
+          }
+        });
+
+        langButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
       }
-    };
 
-    const langButtons = document.querySelectorAll(".lang-btn");
-    const i18nElements = document.querySelectorAll("[data-i18n]");
-    let currentLang = "en";
+      langButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLanguage(btn.getAttribute("data-lang"));
+        });
+      });
 
-    function setLanguage(lang) {
-      if (!translations[lang]) return;
-      currentLang = lang;
-      document.documentElement.lang = lang;
+      // Precise anchor scrolling accounting for sticky topbar height
+      function scrollToSection(sectionId) {
+        const target = document.getElementById(sectionId);
+        const topbar = document.getElementById("topbar");
+        if (!target) return;
+        const offset = (topbar ? topbar.offsetHeight : 72) + 24;
+        const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        navLinks.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("data-nav") === sectionId);
+        });
+      }
 
-      i18nElements.forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          const targetId = link.getAttribute("data-nav");
+          if (targetId) {
+            e.preventDefault();
+            history.replaceState(null, "", "#" + targetId);
+            scrollToSection(targetId);
+          }
+        });
+      });
+
+      // Handle initial URL hash (#privacy or #support)
+      if (window.location.hash === "#privacy" || window.location.hash === "#support") {
+        const hashId = window.location.hash.slice(1);
+        setTimeout(function () {
+          scrollToSection(hashId);
+        }, 60);
+      }
+
+      // Auto-detect browser language (or ?lang= query param)
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang && translations[urlLang]) {
+        setLanguage(urlLang);
+      } else {
+        const browserLang = (navigator.language || "en").toLowerCase();
+        if (browserLang.startsWith("zh")) {
+          setLanguage("zh-Hant");
+        } else if (browserLang.startsWith("ja")) {
+          setLanguage("ja");
+        } else if (browserLang.startsWith("ko")) {
+          setLanguage("ko");
+        } else {
+          setLanguage("en");
         }
-      });
-
-      langButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-      });
-    }
-
-    langButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setLanguage(btn.getAttribute("data-lang"));
-      });
-    });
-
-    // Auto-detect browser language on initial load
-    const browserLang = (navigator.language || "en").toLowerCase();
-    if (browserLang.startsWith("zh")) {
-      setLanguage("zh-Hant");
-    } else if (browserLang.startsWith("ja")) {
-      setLanguage("ja");
-    } else if (browserLang.startsWith("ko")) {
-      setLanguage("ko");
-    }
-
-    // Copy email button
-    const copyBtn = document.getElementById("copyEmailBtn");
-    copyBtn.addEventListener("click", async () => {
-      const email = "startfrom2026@163.com";
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch (e) {
-        const input = document.createElement("input");
-        input.value = email;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        document.body.removeChild(input);
       }
-      copyBtn.textContent = translations[currentLang].btn_copied;
-      setTimeout(() => {
-        copyBtn.textContent = translations[currentLang].btn_copy;
-      }, 2000);
-    });
+
+      // Copy email button
+      const copyBtn = document.getElementById("copyEmailBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async function () {
+          const email = "startfrom2026@163.com";
+          try {
+            await navigator.clipboard.writeText(email);
+          } catch (e) {
+            const input = document.createElement("input");
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand("copy");
+            document.body.removeChild(input);
+          }
+          copyBtn.textContent = translations[currentLang].btn_copied;
+          setTimeout(function () {
+            copyBtn.textContent = translations[currentLang].btn_copy;
+          }, 2000);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
